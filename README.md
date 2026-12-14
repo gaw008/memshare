@@ -1,21 +1,21 @@
-# memshare
+# MemHub
 
 **English** | [简体中文](README.zh-CN.md)
 
 **One shared memory about you, for all of your AI assistants.**
 
-> The repository is called memshare; the server, CLI and MCP connection are named `memhub`.
+![Demo: a fact told to one assistant is known to the next](docs/demo.svg)
 
 If you split your work across AI assistants — Claude Code for coding, Gemini for everyday questions, ChatGPT for research, Grok for social posts — you have probably noticed they don't know each other. The goals, habits and project updates you told one of them are unknown to the next, so you keep repeating yourself.
 
-memhub is a self-hosted remote MCP server that keeps the long-lived facts about you in plain Markdown, readable and writable by any MCP-capable assistant. Think of it as a **filing cabinet shared by all your assistants**: every line records who wrote it and when.
+MemHub is a self-hosted remote MCP server that keeps the long-lived facts about you in plain Markdown, readable and writable by any MCP-capable assistant. Think of it as a **filing cabinet shared by all your assistants**: every line records who wrote it and when.
 
 ```
 Claude / ChatGPT / Gemini / Grok (OAuth)   Claude Code / Gemini CLI / Codex (static token)
                     \                                   /
                      └──── HTTPS /mcp (Streamable HTTP) ─┘
                                      │
-                              memhub (this repo)
+                              MemHub (this repo)
                   auth → per-identity permissions → 7 MCP tools
                                      │
             Markdown files (single source of truth, one git commit per write)
@@ -103,7 +103,7 @@ Then start a new session and say "call memhub's get_context first".
 Chat apps such as ChatGPT, Claude (web and mobile), Gemini and Grok can only reach a public HTTPS URL.
 
 1. **Deploy.** See [docs/DEPLOY.md](docs/DEPLOY.md). The reference setup is one Ubuntu server with systemd and a Cloudflare Tunnel (no open inbound ports), with install and update scripts and an hourly backup timer. First replace `mem.example.com` and `YOUR_GITHUB_USER` in `memhub.prod.toml` with your own values.
-2. **Connect each app.** See [docs/CLIENTS.md](docs/CLIENTS.md) for Claude, ChatGPT, Gemini, Grok, Claude Code and Gemini CLI. During OAuth, chat apps land on memhub's login page: enter your password and pick "which app is this" — that choice fixes the connection's identity and permissions.
+2. **Connect each app.** See [docs/CLIENTS.md](docs/CLIENTS.md) for Claude, ChatGPT, Gemini, Grok, Claude Code and Gemini CLI. During OAuth, chat apps land on MemHub's login page: enter your password and pick "which app is this" — that choice fixes the connection's identity and permissions.
 3. **Add custom instructions to each assistant** (see the template below). Not every vendor honors MCP initialize instructions, so custom instructions are the reliable path.
 
 ```text
@@ -116,7 +116,7 @@ I use a personal memory server called memhub (MCP tools). Rules:
 6. When a topic wraps up, call log with one line: what I asked, where I got stuck or what I decided.
 ```
 
-> After a new tool is added to memhub, some chat apps keep using a cached tool list. Refresh or reconnect the connector in that app's settings and start a new conversation.
+> After a new tool is added to MemHub, some chat apps keep using a cached tool list. Refresh or reconnect the connector in that app's settings and start a new conversation.
 
 ## Configuration
 
