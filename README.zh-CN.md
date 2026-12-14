@@ -1,21 +1,23 @@
-# MemHub
+# MemShare
 
 [English](README.md) | **简体中文**
 
 **让你所有的 AI 共用同一份关于你的记忆。**
 
+> 服务、命令行和 MCP 连接名叫 `memhub`。
+
 ![演示：告诉一个 AI 的事，另一个 AI 也知道](docs/demo.zh-CN.svg)
 
 如果你像很多人一样，按专长分工使用 AI——Claude Code 写代码、Gemini 做日常问答、ChatGPT 查资料、Grok 写文案——你会发现它们彼此不认识：在 A 那里说过的目标、习惯、项目进展，B 一无所知，每次都要重讲一遍。
 
-MemHub 是一个自托管的远程 MCP 服务，把"关于你的长期事实"存成一份 Markdown，任何支持 MCP 的 AI 都能读写。它像一个所有助理共用的**档案柜**：谁记了什么、什么时候记的，每一行都写得清清楚楚。
+MemShare 是一个自托管的远程 MCP 服务，把"关于你的长期事实"存成一份 Markdown，任何支持 MCP 的 AI 都能读写。它像一个所有助理共用的**档案柜**：谁记了什么、什么时候记的，每一行都写得清清楚楚。
 
 ```
 Claude / ChatGPT / Gemini / Grok（OAuth）  Claude Code / Gemini CLI / Codex（静态 token）
                     \                                   /
                      └──── HTTPS /mcp（Streamable HTTP）─┘
                                      │
-                              MemHub（本项目）
+                              MemShare（本项目）
                      鉴权 → 按身份查权限 → 7 个 MCP 工具
                                      │
                Markdown 文件（唯一事实来源，每次写入一个 git commit）
@@ -103,7 +105,7 @@ claude mcp add --transport http --scope user memhub \
 ChatGPT、Claude 网页/手机、Gemini、Grok 这类聊天 app 只能连接公网 HTTPS 地址。
 
 1. **部署**：参考 [docs/DEPLOY.md](docs/DEPLOY.md)（英文）。参考方案是一台 Ubuntu 服务器 + systemd + Cloudflare Tunnel（不用开公网端口），附带安装、更新脚本和每小时备份 timer。先把 `memhub.prod.toml` 里的 `mem.example.com`、`YOUR_GITHUB_USER` 换成你自己的。
-2. **接入各家 app**：参考 [docs/CLIENTS.md](docs/CLIENTS.md)（英文），包含 Claude、ChatGPT、Gemini、Grok、Claude Code、Gemini CLI 的步骤。聊天 app 授权时会跳到 MemHub 的登录页，输入口令并选择"这是哪个 app"，这个选择决定该连接的身份和权限。
+2. **接入各家 app**：参考 [docs/CLIENTS.md](docs/CLIENTS.md)（英文），包含 Claude、ChatGPT、Gemini、Grok、Claude Code、Gemini CLI 的步骤。聊天 app 授权时会跳到 MemShare 的登录页，输入口令并选择"这是哪个 app"，这个选择决定该连接的身份和权限。
 3. **给每家 AI 加一段自定义指令**（模板如下）。MCP 的 initialize instructions 不是每家都会遵守，写进自定义指令最可靠。
 
 ```text
@@ -116,7 +118,7 @@ ChatGPT、Claude 网页/手机、Gemini、Grok 这类聊天 app 只能连接公�
 6. 每个话题结束时调用 log，用一行记下我问了什么、卡在哪里或做了什么决定。
 ```
 
-> 给 MemHub 新增工具后，部分聊天 app 会缓存旧的工具列表，需要在它的连接器设置里刷新或重新连接，并开一个新对话。
+> 给 MemShare 新增工具后，部分聊天 app 会缓存旧的工具列表，需要在它的连接器设置里刷新或重新连接，并开一个新对话。
 
 ## 配置
 
